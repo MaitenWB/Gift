@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inauguración oficial 🐢</title>
+  <meta name="description" content="Documento aprobado por el comité de tortugas constructoras. Inauguración oficial." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #22c55e; /* verde tortuga */
+      --accent-2: #34d399;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1000px 600px at 80% -10%, #134e4a30, transparent),
+                  radial-gradient(900px 500px at -10% 110%, #1f293780, transparent),
+                  var(--bg);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: linear-gradient(180deg, #0f172a, #0b1220);
+      border: 1px solid #1f2937;
+      border-radius: 24px;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
+      overflow: hidden;
+    }
+    .card:before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: conic-gradient(from 180deg at 50% 50%, #10b98133, #22c55e33, #22d3ee22, transparent 55%);
+      filter: blur(24px);
+      z-index: 0;
+    }
+    .content { position: relative; z-index: 1; }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 12px; border-radius: 999px; border: 1px solid #334155;
+      background: #0b1220; color: var(--muted); font-size: 12px; letter-spacing: .02em;
+    }
+    .chip b { color: var(--text); font-weight: 700; }
+
+    h1 { margin: 14px 0 8px; font-size: clamp(28px, 5vw, 44px); line-height: 1.05; }
+    h1 .accent { background: linear-gradient(90deg, var(--accent), var(--accent-2));
+                 -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    p { margin: 10px 0 18px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+
+    .cta {
+      display: inline-flex; align-items: center; gap: 10px; 
+      text-decoration: none; color: #051b11; font-weight: 800; letter-spacing: .02em;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      padding: 14px 18px; border-radius: 14px; border: 0; cursor: pointer;
+      box-shadow: 0 10px 20px rgba(34,197,94,.35), inset 0 1px 0 #ffffff80;
+      transform: translateY(0);
+      transition: transform .12s ease, box-shadow .12s ease, filter .2s ease;
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 16px 26px rgba(34,197,94,.45); filter: saturate(1.1);
+    }
+    .cta:active { transform: translateY(0); box-shadow: 0 8px 16px rgba(34,197,94,.35);
+    }
+
+    .subtle { font-size: 13px; color: #94a3b8; margin-top: 12px; }
+
+    .stamp {
+      position: absolute; right: -18px; top: -18px; rotate: -12deg; z-index: 0;
+      font-weight: 800; font-size: 14px; letter-spacing: .2em; color: #16a34a22;
+      border: 2px dashed #16a34a33; border-radius: 16px; padding: 16px 22px; text-transform: uppercase;
+      backdrop-filter: blur(1px);
+    }
+
+    .footer { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .foot-link { color: #9ca3af; text-decoration: underline; font-size: 13px; }
+
+    /* Mini confeti */
+    .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+    .c { position: absolute; width: 8px; height: 12px; background: white; opacity: 0; animation: fall 1.6s ease-in forwards; }
+    @keyframes fall { 0% { transform: translateY(-20vh) rotate(0deg); opacity: 0; }
+                      10% { opacity: 1; }
+                      100% { transform: translateY(110vh) rotate(540deg); opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="stamp">APROBADO</div>
+    <div class="content">
+      <div class="chip">🧱 Comité de Tortugas Constructoras · <b>Documento</b> #1408</div>
+      <h1>Este documento fue aprobado por el <span class="accent">comité de tortugas constructoras</span> 🐢</h1>
+      <p>Proceder con la <b>inauguración oficial</b>. El acto requiere pulsar el botón y mantener la calma: la paciencia es cemento, el click es la tijera.</p>
+
+      <a class="cta" href="https://youtu.be/pJjZOVMWhwk" target="_blank" rel="noopener noreferrer" id="launch">
+        🎬 Inauguración oficial
+      </a>
+      <div class="subtle">Si algo falla, reintentar. La obra siempre encuentra su camino.</div>
+
+      <div class="footer">
+        <a class="foot-link" href="#" id="copy">Copiar enlace</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti" aria-hidden id="confetti"></div>
+
+  <script>
+    const VIDEO_URL = "https://youtu.be/pJjZOVMWhwk";
+
+    const btn = document.getElementById('launch');
+    const copy = document.getElementById('copy');
+    const conf = document.getElementById('confetti');
+    btn.href = VIDEO_URL;
+
+    function confettiBurst(x, y) {
+      for (let i = 0; i < 42; i++) {
+        const e = document.createElement('div');
+        e.className = 'c';
+        e.style.left = (x + (Math.random() - .5) * 120) + 'px';
+        e.style.top = (y + (Math.random() - .5) * 60) + 'px';
+        e.style.background = `hsl(${Math.random()*50+120} 70% 60%)`; // verdes random
+        e.style.animationDelay = (Math.random() * .25) + 's';
+        conf.appendChild(e);
+        setTimeout(() => e.remove(), 2000);
+      }
+    }
+
+    btn.addEventListener('click', (ev) => {
+      const r = btn.getBoundingClientRect();
+      confettiBurst(r.left + r.width/2, r.top + window.scrollY + r.height/2);
+    });
+
+    copy.addEventListener('click', (e) => {
+      e.preventDefault();
+      navigator.clipboard.writeText(VIDEO_URL).then(() => {
+        copy.textContent = '✔ Enlace copiado';
+        setTimeout(() => (copy.textContent = 'Copiar enlace'), 1800);
+      });
+    });
+  </script>
+</body>
+</html>
